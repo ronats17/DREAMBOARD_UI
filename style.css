@@ -1,0 +1,347 @@
+* {
+    
+    margin: 0; /* kutu iç ve boşluklarını sıfırla kutu boyutunu doğru hesapla */
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;/* esnek kutu modunu aç  içeriği dikeey ve yatay düzenlemek için*/
+    flex-direction: column; /*öğeler üst-alta sıralanır row olursa yan-yana olur */
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 75%, #4facfe 100%); /* renk geçişi başlangıç ve bitiş rengi 135deg Sol üstten sağ alta doğru eğimli*/
+    min-height: 100vh; /*vh = viewport height (ekranın %100'ü)*/
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;/*yazı tipi*/
+    color: white;/*tüm yazılar beyaz olur */
+}
+/* HEADER - Küçültüldü */
+.ust-baslik {
+    text-align: center; /* yazıyı ortalar*/
+    padding: 20px 15px;  /* yazının ve çerçevenin arasında ki boşluk paddingdir */
+    background: rgba(0, 0, 0, 0.2);/*arka pplan rengi*/
+    border-bottom: 2px solid rgba(255, 255, 255, 0.1);/*border alt çizgisi 2px ve hafif gri renk */
+    flex-shrink: 0;/*genişliği yüksekliği fazla olan ögeleri ayarlar kırpma gibi düşüne biliriz.*/
+}
+
+
+.ust-baslik h1 {
+    font-size: 1.8rem; 
+    margin-bottom: 5px; /* My 2026 Vision Board yazısının alttaki Dream it. Build it. Live it. yazısı ile arasında ki mesafe bottom  */
+    text-shadow: 2px 2px 4px rgba(252, 6, 6, 0.3);/*gölgelendirme yaptım*/
+}
+
+.ust-baslik p {
+    font-size: 0.85rem;  
+    font-style: italic; /* Dream it. Build it. Live it. yazısı*/
+    color: rgba(255, 255, 255, 0.8); /*renk verildi*/
+}
+
+/* MAIN CONTAINER */
+.main-container {
+    display: flex;
+    flex: 1;
+    gap: 12px;
+    padding: 12px;
+    overflow: hidden;
+}
+
+/* SIDEBAR - Daha dar */
+.sidebar {
+    width: 180px;  
+    flex-shrink: 0;
+}
+
+nav {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;  
+
+.sol-menü {
+    padding: 10px 12px; 
+    background-color: rgba(139, 92, 246, 0.3);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 6px;  
+    cursor: pointer;
+    font-size: 0.85rem;  
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    white-space: nowrap;
+    text-align: center;
+}
+
+.sol-menü:hover {
+    background-color: rgba(139, 92, 246, 0.5);
+    transform: translateX(3px);
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+/* CONTENT AREA - Grid düzenini optimize et */
+.content {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr;  /* 3 kolon sabit */
+    gap: 12px;
+    overflow: hidden;
+}
+
+/* CARD STYLES - Daha kompakt */
+.card {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    padding: 15px;  /* 25px yerine */
+    backdrop-filter: blur(10px);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow: auto;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* HERO CARD */
+.hero-card {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    grid-column: 1 / 2;
+    grid-row: 1 / 3;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.hero-card h2 {
+    font-size: 1.6rem;  /* 2.5rem yerine */
+    font-style: italic;
+    margin-bottom: 12px;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.2);
+    line-height: 1.2;
+}
+
+.get-started-btn {
+    padding: 8px 20px;  /* 12px 30px yerine */
+    border: 2px solid white;
+    background: transparent;
+    color: white;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.get-started-btn:hover {
+    background: white;
+    color: #f5576c;
+}
+
+/* QUOTE CARD */
+.quote-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    grid-column: 2 / 3;
+    grid-row: 1 / 2;
+}
+
+.quote-card p {
+    font-size: 0.9rem; 
+    font-style: italic;
+    margin-bottom: 8px;
+    line-height: 1.4;
+}
+
+.quote-author {
+    font-size: 0.8rem;
+    opacity: 0.8;
+}
+
+/* GOALS CARD */
+.goals-card {
+    grid-column: 3 / 4;
+    grid-row: 1 / 2;
+}
+
+.goals-card h3 {
+    font-size: 1.1rem;
+    margin-bottom: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    padding-bottom: 8px;
+}
+
+.goal-item {
+    margin-bottom: 10px;
+    font-size: 0.8rem;
+}
+
+.goal-label {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 4px;
+    font-size: 0.75rem;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    border-radius: 8px;
+    transition: width 0.5s ease;
+}
+
+.goal-item:nth-child(1) .progress-fill {
+    background: linear-gradient(90deg, #3b82f6, #06b6d4);
+    width: 80%;
+}
+
+.goal-item:nth-child(2) .progress-fill {
+    background: linear-gradient(90deg, #10b981, #34d399);
+    width: 60%;
+}
+
+.goal-item:nth-child(3) .progress-fill {
+    background: linear-gradient(90deg, #f59e0b, #fbbf24);
+    width: 45%;
+}
+
+.goal-item:nth-child(4) .progress-fill {
+    background: linear-gradient(90deg, #f97316, #fb923c);
+    width: 25%;
+}
+
+/* HABITS CARD */
+.habits-card {
+    grid-column: 1 / 3;
+    grid-row: 2 / 3;
+}
+
+.habits-card h3 {
+    font-size: 1.1rem;
+    margin-bottom: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    padding-bottom: 8px;
+}
+
+.habit-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 8px;
+    gap: 10px;
+    font-size: 0.75rem;
+}
+
+.habit-name {
+    min-width: 60px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.habit-checklist {
+    display: flex;
+    gap: 3px;
+    flex-wrap: wrap;
+}
+
+.check-box {
+    width: 16px;
+    height: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.6rem;
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.check-box.checked {
+    background: rgba(34, 197, 94, 0.6);
+    border-color: #22c55e;
+}
+
+/* CALENDAR CARD */
+.calendar-card {
+    grid-column: 3 / 4;
+    grid-row: 2 / 3;
+}
+
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    font-size: 1rem;
+}
+
+.calendar-nav {
+    cursor: pointer;
+    font-size: 1.2rem;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 3px;
+    text-align: center;
+}
+
+.calendar-day-header {
+    font-weight: bold;
+    padding: 4px 0;
+    font-size: 0.65rem;
+}
+
+.calendar-day {
+    padding: 3px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 0.65rem;
+    transition: all 0.2s ease;
+}
+
+.calendar-day:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.calendar-day.today {
+    background: rgba(59, 130, 246, 0.8);
+    font-weight: bold;
+    border: 1px solid #3b82f6;
+}
+
+/* INSPIRATION GRID */
+.inspiration-card {
+    grid-column: 1 / -1;
+    display: none;  /* Saklı - yer kazanmak için */
+}
+
+.inspiration-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+    gap: 8px;
+}
+
+.inspiration-item {
+    aspect-ratio: 1;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.inspiration-item:hover {
+    transform: scale(1.05);
+}
